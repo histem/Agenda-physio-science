@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Physio Science">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAADjklEQVR42u3dv2oUaxzH4XnHNYIia2tlZyV4Kd6BlxC7tRGrNG7nXkLuwEsRBMHOytZFtAhIbCwCEnd2dv783t88TxniGZ35nG/eyOSc0sxsvTm/bkhlv92Vua5dBEymwIuIyRR3ETKZwi5CJlPYRchkCrsImUxht2ImklN7asVMpqiLkMl0BGnFTKa1bsVMpqhbMZMp6lbMZIq6dZvIpB3i3wqIstKtmMkUdStmMkXtDE3+M7R1ptaVttDkXmjrTM0rbaHJu9DWmdpX2kKTc6GtMxlW2kKT9wwNtSvZjxt3nj/952O/P35xfQudI+b/fdz1BV1dzFM91KVfX9ATPsyxH+rSrz9r0P66DgsNggZBg6ARNAgaBA2CBkEjaBA0hLGK8hv5erE9+Dm/rq46/bOefbjsfN3Pby8G/7NkvP79s7ODn/PkzUbQXXQNmfGfQZewBS1kYWc/Q4vZV800QYtZ1GmCFrOoUx45oPqgrbOVttAQMWjrbKUt9C0+vXg56Oe5voUOH/XYD3Pp1xf0hA91qoe59OvPYdUkN/fDW/r1LTQIGgSNoEHQnUR/cZw6np+FxkJbaaI+NwuNhbbSRH1erZtEpufUullkej5h3uVY371368e+/fyhoCAeP3gY+ve3qukmClvIKYKu7abiDA2CBkEjaBA0CBoEDYJG0CBoEDQIGgSNoCGulVswrEevXx39a76/e+/GWWgQNIIGQYOgQdAgaAQNggZBg6BB0AgaBA2CBkGzcF7wv6HPy/lRruuHBCw0ggZBg6BB0AjaLUDQIGgQNAgaQYOgIRovJ90wxAs+/uujFhoEDYJG0CBoEDQIGgSNoEHQIGgQNAgaQYOgQdDQhxf8B+ZlfQsNggZBI2gQNAgaEgU91/+wh1zPz0JjoUHQjh2OG0tcaFGL2ZEDIgdtpa1zuoUWtZj7KOvN+XX0m+eVTCF3Xuj9dlfcRLI8h9I0TVPDSltsEacNGqr7phB6B13DORoO2W93xULjyAHhg3bsoPbjhoUm95HDSlPzOlto8n9TaKWpdZ0tNPkX2kpT6zpbaJax0FaaGtf54EKLmppi7nTkEDW1xOwMzXLO0Faa2tb5qIUWNdFjPvrIIWoix9zrDC1qosbcNH9/SLYvP1xLlJB7L7S1JmrMJwctaiLFfPKRwxGEKCGPErSwmfsr/KjHBWEz9VF1kvOvsJnqe67Jv6ETt4jH9AcMXkArKmsXhwAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAADjklEQVR42u3dv2oUaxzH4XnHNYIia2tlZyV4Kd6BlxC7tRGrNG7nXkLuwEsRBMHOytZFtAhIbCwCEnd2dv783t88TxniGZ35nG/eyOSc0sxsvTm/bkhlv92Vua5dBEymwIuIyRR3ETKZwi5CJlPYRchkCrsImUxht2ImklN7asVMpqiLkMl0BGnFTKa1bsVMpqhbMZMp6lbMZIq6dZvIpB3i3wqIstKtmMkUdStmMkXtDE3+M7R1ptaVttDkXmjrTM0rbaHJu9DWmdpX2kKTc6GtMxlW2kKT9wwNtSvZjxt3nj/952O/P35xfQudI+b/fdz1BV1dzFM91KVfX9ATPsyxH+rSrz9r0P66DgsNggZBg6ARNAgaBA2CBkEjaBA0hLGK8hv5erE9+Dm/rq46/bOefbjsfN3Pby8G/7NkvP79s7ODn/PkzUbQXXQNmfGfQZewBS1kYWc/Q4vZV800QYtZ1GmCFrOoUx45oPqgrbOVttAQMWjrbKUt9C0+vXg56Oe5voUOH/XYD3Pp1xf0hA91qoe59OvPYdUkN/fDW/r1LTQIGgSNoEHQnUR/cZw6np+FxkJbaaI+NwuNhbbSRH1erZtEpufUullkej5h3uVY371368e+/fyhoCAeP3gY+ve3qukmClvIKYKu7abiDA2CBkEjaBA0CBoEDYJG0CBoEDQIGgSNoCGulVswrEevXx39a76/e+/GWWgQNIIGQYOgQdAgaAQNggZBg6BB0AgaBA2CBkGzcF7wv6HPy/lRruuHBCw0ggZBg6BB0AjaLUDQIGgQNAgaQYOgIRovJ90wxAs+/uujFhoEDYJG0CBoEDQIGgSNoEHQIGgQNAgaQYOgQdDQhxf8B+ZlfQsNggZBI2gQNAgaEgU91/+wh1zPz0JjoUHQjh2OG0tcaFGL2ZEDIgdtpa1zuoUWtZj7KOvN+XX0m+eVTCF3Xuj9dlfcRLI8h9I0TVPDSltsEacNGqr7phB6B13DORoO2W93xULjyAHhg3bsoPbjhoUm95HDSlPzOlto8n9TaKWpdZ0tNPkX2kpT6zpbaJax0FaaGtf54EKLmppi7nTkEDW1xOwMzXLO0Faa2tb5qIUWNdFjPvrIIWoix9zrDC1qosbcNH9/SLYvP1xLlJB7L7S1JmrMJwctaiLFfPKRwxGEKCGPErSwmfsr/KjHBWEz9VF1kvOvsJnqe67Jv6ETt4jH9AcMXkArKmsXhwAAAABJRU5ErkJggg==">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Physio%20Science%20Agenda%22%2C%22short_name%22%3A%22Physio%20Science%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f4f7f8%22%2C%22theme_color%22%3A%22%230f766e%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAADjklEQVR42u3dv2oUaxzH4XnHNYIia2tlZyV4Kd6BlxC7tRGrNG7nXkLuwEsRBMHOytZFtAhIbCwCEnd2dv783t88TxniGZ35nG%2FeyOSc0sxsvTm%2Fbkhlv92Vua5dBEymwIuIyRR3ETKZwi5CJlPYRchkCrsImUxht2ImklN7asVMpqiLkMl0BGnFTKa1bsVMpqhbMZMp6lbMZIq6dZvIpB3i3wqIstKtmMkUdStmMkXtDE3%2BM7R1ptaVttDkXmjrTM0rbaHJu9DWmdpX2kKTc6GtMxlW2kKT9wwNtSvZjxt3nj%2F952O%2FP35xfQudI%2Bb%2Ffdz1BV1dzFM91KVfX9ATPsyxH%2BrSrz9r0P66DgsNggZBg6ARNAgaBA2CBkEjaBA0hLGK8hv5erE9%2BDm%2Frq46%2FbOefbjsfN3Pby8G%2F7NkvP79s7ODn%2FPkzUbQXXQNmfGfQZewBS1kYWc%2FQ4vZV800QYtZ1GmCFrOoUx45oPqgrbOVttAQMWjrbKUt9C0%2BvXg56Oe5voUOH%2FXYD3Pp1xf0hA91qoe59OvPYdUkN%2FfDW%2Fr1LTQIGgSNoEHQnUR%2FcZw6np%2BFxkJbaaI%2BNwuNhbbSRH1erZtEpufUullkej5h3uVY371368e%2B%2FfyhoCAeP3gY%2Bve3qukmClvIKYKu7abiDA2CBkEjaBA0CBoEDYJG0CBoEDQIGgSNoCGulVswrEevXx39a76%2Fe%2B%2FGWWgQNIIGQYOgQdAgaAQNggZBg6BB0AgaBA2CBkGzcF7wv6HPy%2FlRruuHBCw0ggZBg6BB0AjaLUDQIGgQNAgaQYOgIRovJ90wxAs%2B%2FuujFhoEDYJG0CBoEDQIGgSNoEHQIGgQNAgaQYOgQdDQhxf8B%2BZlfQsNggZBI2gQNAgaEgU91%2F%2Bwh1zPz0JjoUHQjh2OG0tcaFGL2ZEDIgdtpa1zuoUWtZj7KOvN%2BXX0m%2BeVTCF3Xuj9dlfcRLI8h9I0TVPDSltsEacNGqr7phB6B13DORoO2W93xULjyAHhg3bsoPbjhoUm95HDSlPzOlto8n9TaKWpdZ0tNPkX2kpT6zpbaJax0FaaGtf54EKLmppi7nTkEDW1xOwMzXLO0Faa2tb5qIUWNdFjPvrIIWoix9zrDC1qosbcNH9%2FSLYvP1xLlJB7L7S1JmrMJwctaiLFfPKRwxGEKCGPErSwmfsr%2FKjHBWEz9VF1kvOvsJnqe67Jv6ETt4jH9AcMXkArKmsXhwAAAABJRU5ErkJggg%3D%3D%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+<title>Physio Science Agenda — Agenda clínica con zona horaria fija</title>
+<style>
+:root{
+  --bg:#f4f7f8; --card:#ffffff; --ink:#12232a; --muted:#63797f; --line:#dde6e8;
+  --brand:#0f766e; --brand-2:#12a594; --brand-soft:#e6f4f2;
+  --warn:#b45309; --warn-soft:#fef3c7; --danger:#b91c1c; --danger-soft:#fee2e2;
+  --ok:#15803d; --ok-soft:#dcfce7; --info:#1d4ed8; --info-soft:#dbeafe;
+  --radius:14px; --shadow:0 1px 2px rgba(16,40,48,.06),0 8px 24px rgba(16,40,48,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:15px; line-height:1.45;
+  -webkit-text-size-adjust:100%;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0 0 .4rem;line-height:1.25}
+a{color:var(--brand)}
+
+/* ---------- Layout ---------- */
+header.top{
+  position:sticky; top:0; z-index:40; background:linear-gradient(180deg,#0f766e,#0d6b64);
+  color:#fff; padding:.65rem .9rem calc(.65rem + env(safe-area-inset-bottom,0px)/4); box-shadow:var(--shadow);
+}
+.top-row{display:flex;align-items:center;gap:.6rem}
+.brand{font-weight:700;letter-spacing:.2px;font-size:1.02rem;display:flex;align-items:center;gap:.45rem;min-width:0;flex:1 1 auto}
+.brand span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:520px){ .top-row{flex-wrap:wrap;gap:.15rem} .brand{flex:1 1 100%;font-size:.98rem} .clock{width:100%;text-align:right;display:flex;align-items:baseline;justify-content:flex-end;gap:.4rem} .clock b{font-size:1rem} .clock small{display:inline;font-size:.66rem} }
+.brand .dot{width:9px;height:9px;border-radius:50%;background:#7dd3c4;box-shadow:0 0 0 3px rgba(125,211,196,.25)}
+.clock{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;line-height:1.15;flex:0 0 auto}
+.clock b{font-size:1.05rem}
+.clock small{display:block;opacity:.85;font-size:.7rem;letter-spacing:.3px}
+nav.tabs{display:flex;gap:.25rem;overflow-x:auto;padding:.55rem 0 0;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{
+  flex:0 0 auto;background:rgba(255,255,255,.12);border:0;color:#eafaf7;padding:.42rem .8rem;
+  border-radius:999px;cursor:pointer;white-space:nowrap;font-size:.86rem
+}
+nav.tabs button.on{background:#fff;color:var(--brand);font-weight:600}
+main{padding:.9rem;max-width:1180px;margin:0 auto;padding-bottom:5.5rem}
+
+.banner{
+  display:none;gap:.5rem;align-items:flex-start;background:var(--warn-soft);color:#7c2d12;
+  border:1px solid #fcd34d;border-radius:var(--radius);padding:.6rem .75rem;margin-bottom:.8rem;font-size:.85rem
+}
+.banner.show{display:flex}
+.banner b{display:block}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:.85rem;margin-bottom:.85rem}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.spread{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.grid{display:grid;gap:.6rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.muted{color:var(--muted)}
+.small{font-size:.82rem}
+.tiny{font-size:.74rem}
+
+/* ---------- Controls ---------- */
+.btn{
+  background:var(--brand);color:#fff;border:0;border-radius:10px;padding:.5rem .85rem;cursor:pointer;
+  font-weight:600;font-size:.88rem;display:inline-flex;align-items:center;gap:.35rem
+}
+.btn:hover{background:var(--brand-2)}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--brand-soft)}
+.btn.sm{padding:.32rem .6rem;font-size:.8rem;border-radius:8px}
+.btn.danger{background:var(--danger)}
+.btn.warn{background:var(--warn)}
+label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:.2rem}
+input,select,textarea{
+  width:100%;padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px;background:#fff
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand-soft);border-color:var(--brand-2)}
+textarea{min-height:70px;resize:vertical}
+.field{margin-bottom:.6rem}
+.inline{display:flex;align-items:center;gap:.4rem}
+.inline input[type=checkbox]{width:auto}
+
+/* ---------- Chips / badges ---------- */
+.chip{display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .5rem;border-radius:999px;font-size:.72rem;font-weight:600}
+.c-brand{background:var(--brand-soft);color:var(--brand)}
+.c-ok{background:var(--ok-soft);color:var(--ok)}
+.c-warn{background:var(--warn-soft);color:var(--warn)}
+.c-dang{background:var(--danger-soft);color:var(--danger)}
+.c-info{background:var(--info-soft);color:var(--info)}
+.c-gray{background:#eef2f3;color:var(--muted)}
+
+/* ---------- Agenda ---------- */
+.daynav{display:flex;align-items:center;gap:.4rem}
+.daynav .title{font-weight:700}
+.cap::first-letter{text-transform:uppercase}
+.seg{display:inline-flex;background:#eef2f3;border-radius:10px;padding:2px}
+.seg button{border:0;background:transparent;padding:.3rem .7rem;border-radius:8px;cursor:pointer;font-size:.82rem}
+.seg button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:600;color:var(--brand)}
+
+.appt{
+  display:flex;gap:.65rem;padding:.6rem;border:1px solid var(--line);border-left:5px solid var(--brand);
+  border-radius:12px;background:#fff;margin-bottom:.5rem;cursor:pointer;align-items:flex-start
+}
+.appt:hover{border-color:var(--brand-2);background:#fbfefe}
+.appt .hr{min-width:62px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.appt .hr small{display:block;font-weight:500;color:var(--muted);font-size:.7rem}
+.appt .bd{flex:1;min-width:0}
+.appt .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appt.st-cancelada{opacity:.55;border-left-color:#9aa8ad;text-decoration-color:#9aa8ad}
+.appt.st-cancelada .nm{text-decoration:line-through}
+.appt.st-atendida{border-left-color:var(--ok)}
+.appt.st-confirmada{border-left-color:var(--info)}
+.appt.st-noasistio{border-left-color:var(--danger)}
+.appt.st-bloqueo{border-left-color:#9aa8ad;background:#f7f9fa}
+.empty{text-align:center;color:var(--muted);padding:1.6rem .5rem;font-size:.88rem}
+
+.week{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+.wday{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.5rem;min-height:90px}
+.wday.today{border-color:var(--brand-2);box-shadow:0 0 0 2px var(--brand-soft)}
+.wday h4{font-size:.78rem;text-transform:capitalize;color:var(--muted);display:flex;justify-content:space-between}
+.wday h4 b{color:var(--ink);font-size:.95rem}
+.mini{font-size:.75rem;padding:.28rem .35rem;border-radius:8px;background:var(--brand-soft);margin-bottom:.25rem;cursor:pointer;border-left:3px solid var(--brand)}
+.mini.st-cancelada{background:#f1f4f5;border-left-color:#9aa8ad;text-decoration:line-through;opacity:.6}
+.mini.st-atendida{background:var(--ok-soft);border-left-color:var(--ok)}
+.mini.st-noasistio{background:var(--danger-soft);border-left-color:var(--danger)}
+.mini.st-bloqueo{background:#eef2f3;border-left-color:#9aa8ad}
+
+.month{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.month .h{font-size:.7rem;text-align:center;color:var(--muted);font-weight:600;padding:.2rem 0}
+.mcell{background:#fff;border:1px solid var(--line);border-radius:8px;min-height:56px;padding:.25rem;cursor:pointer;font-size:.75rem}
+.mcell.out{opacity:.4}
+.mcell.today{border-color:var(--brand-2);box-shadow:0 0 0 2px var(--brand-soft)}
+.mcell .n{font-weight:700}
+.mcell .cnt{display:inline-block;margin-top:.15rem;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:0 .35rem;font-size:.68rem;font-weight:700}
+
+/* ---------- Lists ---------- */
+.item{display:flex;gap:.6rem;align-items:center;padding:.55rem;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.45rem;cursor:pointer}
+.item:hover{border-color:var(--brand-2)}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:700;flex:0 0 auto}
+.item .bd{flex:1;min-width:0}
+.item .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(10,30,35,.5);display:none;z-index:60;padding:0}
+.overlay.show{display:block}
+.sheet{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:640px;background:#fff;
+  border-radius:18px 18px 0 0;max-height:94vh;overflow:auto;box-shadow:0 -8px 40px rgba(0,0,0,.25)
+}
+.sheet-head{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:.7rem .9rem;display:flex;align-items:center;gap:.5rem;z-index:2}
+.sheet-head h3{flex:1;margin:0;font-size:1rem}
+.sheet-body{padding:.9rem}
+.x{background:#eef2f3;border:0;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:1rem;line-height:1}
+@media(min-width:700px){ .sheet{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:18px} }
+
+.tabsmini{display:flex;gap:.25rem;border-bottom:1px solid var(--line);margin:-.2rem 0 .7rem;overflow-x:auto}
+.tabsmini button{background:none;border:0;padding:.45rem .6rem;cursor:pointer;font-size:.85rem;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.tabsmini button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
+
+.fab{
+  position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:50;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;border-radius:999px;padding:.8rem 1.1rem;font-weight:700;box-shadow:0 8px 24px rgba(15,118,110,.35)
+}
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:5.2rem;background:#12232a;color:#fff;padding:.55rem .9rem;
+  border-radius:999px;font-size:.85rem;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s
+}
+.toast.show{opacity:.96}
+
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;padding:.4rem .35rem;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.3px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.6rem}
+.kpi b{display:block;font-size:1.25rem;line-height:1.2}
+.kpi span{font-size:.74rem;color:var(--muted)}
+
+@media print{
+  header.top,nav.tabs,.fab,.no-print,.banner{display:none!important}
+  body{background:#fff}
+  main{padding:0;max-width:none}
+  .card{box-shadow:none;border:0;page-break-inside:avoid}
+  .appt{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <div class="brand"><span class="dot"></span><span id="brandName">Physio Science Agenda</span></div>
+    <div class="clock">
+      <b id="clockTime">--:--</b>
+      <small id="clockZone">consultorio</small>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="agenda" class="on">📅 Agenda</button>
+    <button data-tab="pacientes">🧍 Pacientes</button>
+    <button data-tab="ejercicios">🏋️ Ejercicios</button>
+    <button data-tab="reportes">📊 Reportes</button>
+    <button data-tab="ajustes">⚙️ Ajustes</button>
+  </nav>
+</header>
+
+<main>
+  <div class="banner" id="tzBanner"></div>
+  <div id="view"></div>
+</main>
+
+<button class="fab no-print" id="fab">＋ Cita</button>
+<div class="overlay" id="overlay"><div class="sheet"><div class="sheet-head"><h3 id="sheetTitle"></h3><button class="x" id="sheetClose">✕</button></div><div class="sheet-body" id="sheetBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* =========================================================================
+   Physio Science Agenda — agenda clínica offline, con hora ANCLADA al consultorio.
+   Regla de oro: las citas se guardan como fecha + hora de pared ("2026-08-10",
+   "09:00"). Nunca se convierten a UTC ni al huso del dispositivo, por lo que
+   viajar a otro país NO mueve la agenda.
+   ========================================================================= */
+
+const KEY = "fisioagenda_v1";
+const DOW  = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const DOW3 = ["dom","lun","mar","mié","jue","vie","sáb"];
+const MON  = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const MON3 = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+
+const STATUSES = [
+  {id:"agendada",  label:"Agendada",   cls:"c-brand"},
+  {id:"confirmada",label:"Confirmada", cls:"c-info"},
+  {id:"atendida",  label:"Atendida",   cls:"c-ok"},
+  {id:"cancelada", label:"Cancelada",  cls:"c-gray"},
+  {id:"noasistio", label:"No asistió", cls:"c-dang"},
+  {id:"bloqueo",   label:"Bloqueo",    cls:"c-gray"}
+];
+
+const EX_LIB = [
+  {r:"Cervical", n:"Retracción cervical (chin tuck)", d:"Sentada, mentón hacia atrás sin bajar la cabeza. Mantener 5 s."},
+  {r:"Cervical", n:"Estiramiento de trapecio superior", d:"Inclinar cabeza al lado, mano contraria fija el hombro. 30 s por lado."},
+  {r:"Cervical", n:"Isométrico cervical multidireccional", d:"Mano en la frente/sien, empujar sin mover. 5 s x 6."},
+  {r:"Hombro",   n:"Péndulo de Codman", d:"Tronco inclinado, brazo relajado, círculos suaves. 30 s por sentido."},
+  {r:"Hombro",   n:"Rotación externa con banda", d:"Codo a 90° pegado al cuerpo, rotar afuera. Control en el retorno."},
+  {r:"Hombro",   n:"Elevación en plano escapular", d:"Subir el brazo a 30-45° de abducción, pulgar arriba."},
+  {r:"Hombro",   n:"Escalera de dedos en pared", d:"Ascender con los dedos por la pared hasta tolerancia."},
+  {r:"Lumbar",   n:"Bird-dog", d:"Cuadrupedia, extender brazo y pierna opuestos sin rotar pelvis. 6 s."},
+  {r:"Lumbar",   n:"Puente de glúteo", d:"Decúbito supino, elevar cadera apretando glúteos. 3 s arriba."},
+  {r:"Lumbar",   n:"Gato-camello", d:"Cuadrupedia, alternar flexión y extensión lumbar de forma suave."},
+  {r:"Lumbar",   n:"McKenzie: extensión en prono", d:"Apoyo en codos/manos, extensión lumbar progresiva. 10 rep lentas."},
+  {r:"Core",     n:"Plancha frontal", d:"Antebrazos y puntas, columna neutra. Progresar tiempo."},
+  {r:"Core",     n:"Plancha lateral", d:"Apoyo en antebrazo, cadera elevada y alineada."},
+  {r:"Core",     n:"Dead bug", d:"Supino, bajar brazo y pierna opuestos manteniendo lumbar apoyada."},
+  {r:"Cadera",   n:"Abducción en decúbito lateral", d:"Pierna estirada, subir sin rotar la pelvis."},
+  {r:"Cadera",   n:"Clamshell", d:"Rodillas flexionadas, abrir la superior manteniendo pies juntos."},
+  {r:"Cadera",   n:"Estiramiento de psoas en caballero", d:"Rodilla en el piso, pelvis en retroversión. 30 s por lado."},
+  {r:"Rodilla",  n:"Cuádriceps isométrico (QS)", d:"Rodilla extendida, apretar cuádriceps 5 s."},
+  {r:"Rodilla",  n:"Elevación de pierna recta (SLR)", d:"Rodilla bloqueada, subir 30-40 cm. Control al bajar."},
+  {r:"Rodilla",  n:"Sentadilla a silla", d:"Bajar controlada hasta tocar la silla, rodillas alineadas."},
+  {r:"Rodilla",  n:"Step-up en escalón", d:"Subir con la pierna afectada, bajar lento."},
+  {r:"Tobillo",  n:"Elevación de talones", d:"De pie, subir a puntas y bajar en 3 s."},
+  {r:"Tobillo",  n:"Dorsiflexión con banda", d:"Banda en el pie, llevar punta hacia la cara. Control."},
+  {r:"Tobillo",  n:"Propiocepción unipodal", d:"Apoyo en un pie 30 s. Progresión: ojos cerrados / superficie inestable."},
+  {r:"Mano/muñeca", n:"Deslizamiento tendinoso de dedos", d:"Secuencia puño-gancho-mesa. 10 rep."},
+  {r:"Mano/muñeca", n:"Fortalecimiento con pelota", d:"Compresión suave y sostenida 5 s."},
+  {r:"Respiratorio", n:"Respiración diafragmática", d:"Mano en abdomen, inhalar 4 s por nariz, exhalar 6 s."}
+];
+
+/* ---------------- Estado ---------------- */
+const DEFAULTS = {
+  settings:{
+    tz:"America/Mexico_City",
+    clinicName:"Physio Science Agenda",
+    therapist:"",
+    whatsappPrefix:"52",
+    dayStart:"08:00", dayEnd:"20:00",
+    defaultDur:60, defaultPrice:0, currency:"MXN",
+    types:["Sesión de fisioterapia","Valoración inicial","Terapia a domicilio","Punción seca","Terapia manual","Rehabilitación post-quirúrgica","Videoconsulta"],
+    places:["Consultorio","Domicilio","En línea"],
+    showDeviceTime:true,
+    lastBackup:null
+  },
+  patients:[], appts:[], notes:[], exercises:[]
+};
+
+let state = load();
+let ui = { tab:"agenda", cursor:todayTZ(), mode:"dia", search:"", repMonth:ymTZ() };
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return structuredClone(DEFAULTS);
+    const d = JSON.parse(raw);
+    d.settings = Object.assign(structuredClone(DEFAULTS.settings), d.settings||{});
+    if(d.settings.clinicName==="FisioAgenda") d.settings.clinicName="Physio Science Agenda";
+    d.patients = d.patients||[]; d.appts = d.appts||[]; d.notes = d.notes||[]; d.exercises = d.exercises||[];
+    return d;
+  }catch(e){ console.warn(e); return structuredClone(DEFAULTS); }
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+const S = () => state.settings;
+
+/* ---------------- Utilidades de fecha (sin zonas horarias) ---------------- */
+const pad = n => String(n).padStart(2,"0");
+function parts(ds){ const [y,m,d] = ds.split("-").map(Number); return {y,m,d}; }
+function toUTC(ds){ const p = parts(ds); return Date.UTC(p.y,p.m-1,p.d); }
+function fromUTC(ms){ const d = new Date(ms); return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate()); }
+function addDays(ds,n){ return fromUTC(toUTC(ds)+n*86400000); }
+function dow(ds){ return new Date(toUTC(ds)).getUTCDay(); }
+function weekStart(ds){ const w = dow(ds); return addDays(ds, w===0?-6:1-w); } // lunes
+function monthStart(ds){ const p = parts(ds); return p.y+"-"+pad(p.m)+"-01"; }
+function fmtLong(ds){ const p=parts(ds); return DOW[dow(ds)]+" "+p.d+" de "+MON[p.m-1]+" "+p.y; }
+function fmtShort(ds){ const p=parts(ds); return DOW3[dow(ds)]+" "+p.d+" "+MON3[p.m-1]; }
+function toMin(t){ const [h,m]=t.split(":").map(Number); return h*60+m; }
+function toTime(min){ min=((min%1440)+1440)%1440; return pad(Math.floor(min/60))+":"+pad(min%60); }
+function endTime(t,dur){ return toTime(toMin(t)+ (dur||0)); }
+function age(birth){ if(!birth) return ""; const t=todayTZ(); let a=parts(t).y-parts(birth).y;
+  if(parts(t).m<parts(birth).m || (parts(t).m===parts(birth).m && parts(t).d<parts(birth).d)) a--;
+  return a>=0&&a<130 ? a+" años" : ""; }
+
+/* ---------------- Reloj del consultorio ---------------- */
+function nowInTZ(tz){
+  const f = new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
+  const o = {}; for(const p of f.formatToParts(new Date())) o[p.type]=p.value;
+  let hh = o.hour==="24" ? "00" : o.hour;
+  return { date:`${o.year}-${o.month}-${o.day}`, time:`${hh}:${o.minute}` };
+}
+function todayTZ(){ try{ return nowInTZ(state?state.settings.tz:"America/Mexico_City").date; }catch(e){ return nowInTZ("America/Mexico_City").date; } }
+function ymTZ(){ return todayTZ().slice(0,7); }
+function deviceTZ(){ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone; }catch(e){ return ""; } }
+
+/* Offset (ms) de una zona en un instante dado */
+function tzOffset(date, tz){
+  const f = new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+  const o = {}; for(const p of f.formatToParts(date)) o[p.type]=p.value;
+  const h = o.hour==="24"?"00":o.hour;
+  const asUTC = Date.UTC(+o.year, +o.month-1, +o.day, +h, +o.minute, +o.second);
+  return asUTC - date.getTime();
+}
+/* Instante UTC real de una hora de pared del consultorio */
+function wallToInstant(ds, time, tz){
+  const naive = Date.UTC(...ds.split("-").map(Number).map((v,i)=>i===1?v-1:v), ...time.split(":").map(Number));
+  let off = tzOffset(new Date(naive), tz);
+  let ts = naive - off;
+  const off2 = tzOffset(new Date(ts), tz);
+  if(off2 !== off) ts = naive - off2;
+  return new Date(ts);
+}
+/* Hora equivalente en el dispositivo (para cuando está de viaje) */
+function deviceEquivalent(ds, time){
+  const tz = S().tz, dev = deviceTZ();
+  if(!dev || dev === tz) return null;
+  const inst = wallToInstant(ds, time, tz);
+  const f = new Intl.DateTimeFormat("es-MX",{timeZone:dev,hour:"2-digit",minute:"2-digit",hour12:false,weekday:"short"});
+  const o={}; for(const p of f.formatToParts(inst)) o[p.type]=p.value;
+  const sameDay = new Intl.DateTimeFormat("en-CA",{timeZone:dev,year:"numeric",month:"2-digit",day:"2-digit"}).format(inst) === ds;
+  return (o.hour+":"+o.minute) + (sameDay ? "" : " ("+o.weekday+")");
+}
+
+/* ---------------- Helpers varios ---------------- */
+const uid = p => (p||"x")+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => new Intl.NumberFormat("es-MX",{style:"currency",currency:S().currency||"MXN",maximumFractionDigits:0}).format(Number(n)||0);
+const initials = n => (n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase();
+const patient = id => state.patients.find(p=>p.id===id);
+const statusOf = id => STATUSES.find(s=>s.id===id) || STATUSES[0];
+function apptsOn(ds){ return state.appts.filter(a=>a.date===ds).sort((a,b)=>a.time.localeCompare(b.time)); }
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),2200); }
+function waLink(phone, text){
+  const digits = String(phone||"").replace(/\D/g,"");
+  if(!digits) return null;
+  const full = digits.length<=10 ? (S().whatsappPrefix||"52")+digits : digits;
+  return "https://wa.me/"+full+"?text="+encodeURIComponent(text);
+}
+
+/* =========================================================================
+   RENDER
+   ========================================================================= */
+const view = document.getElementById("view");
+
+function render(){
+  document.getElementById("brandName").textContent = S().clinicName || "Physio Science Agenda";
+  document.title = (S().clinicName||"Physio Science Agenda") + " — agenda clínica";
+  [...document.querySelectorAll("#tabs button")].forEach(b=>b.classList.toggle("on", b.dataset.tab===ui.tab));
+  document.getElementById("fab").style.display = (ui.tab==="agenda"||ui.tab==="pacientes") ? "block":"none";
+  document.getElementById("fab").textContent = ui.tab==="pacientes" ? "＋ Paciente" : "＋ Cita";
+  tzBanner(); clock();
+  if(ui.tab==="agenda") viewAgenda();
+  else if(ui.tab==="pacientes") viewPatients();
+  else if(ui.tab==="ejercicios") viewExercises();
+  else if(ui.tab==="reportes") viewReports();
+  else viewSettings();
+}
+
+function clock(){
+  const n = nowInTZ(S().tz);
+  document.getElementById("clockTime").textContent = n.time;
+  document.getElementById("clockZone").textContent = (window.innerWidth<520?"consultorio · ":"hora del consultorio · ") + S().tz.split("/").pop().replace(/_/g," ");
+}
+setInterval(clock, 20000);
+
+function tzBanner(){
+  const b = document.getElementById("tzBanner"), dev = deviceTZ();
+  if(dev && dev !== S().tz){
+    const here = new Intl.DateTimeFormat("es-MX",{hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date());
+    b.className = "banner show";
+    b.innerHTML = "✈️ <div><b>Estás en otro huso horario ("+esc(dev.split("/").pop().replace(/_/g," "))+", "+here+" h)</b>"+
+      "Tu agenda sigue mostrando y guardando <b>hora del consultorio</b> ("+esc(S().tz.split("/").pop().replace(/_/g," "))+"). Nada se movió: agenda con toda confianza."+
+      (S().showDeviceTime?" Junto a cada cita verás entre paréntesis la hora local de donde estás.":"")+"</div>";
+  } else b.className = "banner";
+}
+
+/* ---------------- AGENDA ---------------- */
+function viewAgenda(){
+  const t = todayTZ();
+  let head = `
+  <div class="card no-print">
+    <div class="spread">
+      <div class="daynav">
+        <button class="btn ghost sm" data-act="nav" data-n="-1">‹</button>
+        <button class="btn ghost sm" data-act="today">Hoy</button>
+        <button class="btn ghost sm" data-act="nav" data-n="1">›</button>
+        <span class="title cap">${esc(headTitle())}</span>
+      </div>
+      <div class="seg">
+        <button data-act="mode" data-m="dia" class="${ui.mode==="dia"?"on":""}">Día</button>
+        <button data-act="mode" data-m="semana" class="${ui.mode==="semana"?"on":""}">Semana</button>
+        <button data-act="mode" data-m="mes" class="${ui.mode==="mes"?"on":""}">Mes</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:.6rem">
+      <input type="date" id="jump" value="${ui.cursor}" style="max-width:170px">
+      <button class="btn ghost sm" data-act="print">🖨️ Imprimir</button>
+      <button class="btn ghost sm" data-act="copyday">📋 Copiar día</button>
+      <button class="btn ghost sm" data-act="block">⛔ Bloquear horario</button>
+    </div>
+  </div>`;
+
+  let body="";
+  if(ui.mode==="dia") body = renderDay(ui.cursor);
+  else if(ui.mode==="semana") body = renderWeek();
+  else body = renderMonth();
+
+  view.innerHTML = head + body;
+  const j = document.getElementById("jump");
+  if(j) j.onchange = e => { ui.cursor = e.target.value || t; render(); };
+}
+
+function headTitle(){
+  if(ui.mode==="dia") return fmtLong(ui.cursor) + (ui.cursor===todayTZ()?" · hoy":"");
+  if(ui.mode==="semana"){ const a=weekStart(ui.cursor), b=addDays(a,6); return fmtShort(a)+" – "+fmtShort(b); }
+  const p=parts(ui.cursor); return MON[p.m-1]+" "+p.y;
+}
+
+function apptRow(a){
+  const p = patient(a.patientId), st = statusOf(a.status);
+  const dev = S().showDeviceTime ? deviceEquivalent(a.date, a.time) : null;
+  const name = a.status==="bloqueo" ? (a.note||"Horario bloqueado") : (p?p.name:"(sin paciente)");
+  const pend = a.status!=="bloqueo" && a.status!=="cancelada" && Number(a.price)>0 && !a.paid;
+  return `<div class="appt st-${a.status}" data-act="appt" data-id="${a.id}">
+    <div class="hr">${a.time}<small>${endTime(a.time,a.dur)}</small>${dev?`<small style="color:#b45309">≡ ${esc(dev)}</small>`:""}</div>
+    <div class="bd">
+      <div class="nm">${esc(name)}</div>
+      <div class="small muted">${esc(a.type||"")}${a.place?" · "+esc(a.place):""}${a.dur?" · "+a.dur+" min":""}</div>
+      <div class="row" style="margin-top:.25rem">
+        <span class="chip ${st.cls}">${st.label}</span>
+        ${pend?`<span class="chip c-warn">Por cobrar ${money(a.price)}</span>`:""}
+        ${a.paid?`<span class="chip c-ok">Pagado</span>`:""}
+        ${a.seriesId?`<span class="chip c-gray">🔁 serie</span>`:""}
+        ${p&&p.redFlags?`<span class="chip c-dang">⚠ precaución</span>`:""}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderDay(ds){
+  const list = apptsOn(ds);
+  const activos = list.filter(a=>a.status!=="cancelada"&&a.status!=="bloqueo");
+  const min = activos.reduce((s,a)=>s+(Number(a.dur)||0),0);
+  const cobrar = activos.filter(a=>!a.paid).reduce((s,a)=>s+(Number(a.price)||0),0);
+  return `<div class="card">
+    <div class="spread" style="margin-bottom:.6rem">
+      <div class="row small muted">
+        <span>${activos.length} sesión(es)</span><span>·</span><span>${Math.floor(min/60)}h ${min%60}m</span>
+        ${cobrar>0?`<span>·</span><span class="chip c-warn">Por cobrar ${money(cobrar)}</span>`:""}
+      </div>
+    </div>
+    ${list.length? list.map(apptRow).join("") : `<div class="empty">Sin citas este día.<br><button class="btn sm" data-act="new" style="margin-top:.6rem">Agendar cita</button></div>`}
+    ${gapsHtml(ds,list)}
+  </div>`;
+}
+
+function gapsHtml(ds,list){
+  const busy = list.filter(a=>a.status!=="cancelada").map(a=>[toMin(a.time),toMin(a.time)+(Number(a.dur)||0)]).sort((x,y)=>x[0]-y[0]);
+  let cur = toMin(S().dayStart), end = toMin(S().dayEnd), free=[];
+  for(const [s,e] of busy){ if(s-cur>=30) free.push([cur,s]); cur=Math.max(cur,e); }
+  if(end-cur>=30) free.push([cur,end]);
+  if(!free.length) return "";
+  return `<div class="small muted no-print" style="margin-top:.5rem">🟢 Libre: ${free.map(f=>toTime(f[0])+"–"+toTime(f[1])).join(" · ")}</div>`;
+}
+
+function renderWeek(){
+  const a = weekStart(ui.cursor), t = todayTZ();
+  let cells="";
+  for(let i=0;i<7;i++){
+    const d = addDays(a,i), list = apptsOn(d);
+    const n = list.filter(x=>x.status!=="cancelada"&&x.status!=="bloqueo").length;
+    cells += `<div class="wday ${d===t?"today":""}">
+      <h4><span>${DOW3[dow(d)]}</span><b>${parts(d).d}</b></h4>
+      <div class="tiny muted" style="margin-bottom:.3rem">${n} cita(s)</div>
+      ${list.map(x=>{
+        const p=patient(x.patientId);
+        const nm = x.status==="bloqueo" ? (x.note||"Bloqueo") : (p?p.name.split(" ").slice(0,2).join(" "):"—");
+        return `<div class="mini st-${x.status}" data-act="appt" data-id="${x.id}"><b>${x.time}</b> ${esc(nm)}</div>`;
+      }).join("")}
+      <button class="btn ghost sm no-print" style="width:100%;margin-top:.2rem" data-act="newon" data-d="${d}">＋</button>
+    </div>`;
+  }
+  return `<div class="week">${cells}</div>`;
+}
+
+function renderMonth(){
+  const ms = monthStart(ui.cursor), t = todayTZ(), p0 = parts(ms);
+  const first = weekStart(ms);
+  let cells = DOW3.slice(1).concat(DOW3[0]).map(d=>`<div class="h">${d}</div>`).join("");
+  for(let i=0;i<42;i++){
+    const d = addDays(first,i), pd = parts(d);
+    const list = apptsOn(d).filter(x=>x.status!=="cancelada"&&x.status!=="bloqueo");
+    cells += `<div class="mcell ${pd.m!==p0.m?"out":""} ${d===t?"today":""}" data-act="goday" data-d="${d}">
+      <div class="n">${pd.d}</div>${list.length?`<span class="cnt">${list.length}</span>`:""}</div>`;
+  }
+  return `<div class="card"><div class="month">${cells}</div>
+    <div class="tiny muted" style="margin-top:.5rem">Toca un día para verlo en detalle.</div></div>`;
+}
+
+/* ---------------- PACIENTES ---------------- */
+function viewPatients(){
+  const q = ui.search.toLowerCase().trim();
+  const list = state.patients
+    .filter(p => !q || (p.name+" "+(p.phone||"")+" "+(p.dx||"")).toLowerCase().includes(q))
+    .sort((a,b)=>a.name.localeCompare(b.name,"es"));
+  view.innerHTML = `
+  <div class="card no-print">
+    <input id="q" placeholder="🔎 Buscar por nombre, teléfono o diagnóstico" value="${esc(ui.search)}">
+    <div class="row small muted" style="margin-top:.5rem"><span>${list.length} de ${state.patients.length} pacientes</span></div>
+  </div>
+  <div class="card">
+    ${list.length? list.map(p=>{
+      const next = state.appts.filter(a=>a.patientId===p.id&&a.date>=todayTZ()&&a.status!=="cancelada").sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+      const rest = p.pkgTotal ? (Number(p.pkgTotal)-Number(p.pkgUsed||0)) : null;
+      const debt = state.appts.filter(a=>a.patientId===p.id&&!a.paid&&a.status!=="cancelada"&&a.status!=="bloqueo").reduce((s,a)=>s+(Number(a.price)||0),0);
+      return `<div class="item" data-act="pat" data-id="${p.id}">
+        <div class="avatar">${esc(initials(p.name))}</div>
+        <div class="bd">
+          <div class="nm">${esc(p.name)}</div>
+          <div class="small muted">${esc(p.dx||"Sin diagnóstico registrado")}</div>
+          <div class="row" style="margin-top:.2rem">
+            ${next?`<span class="chip c-brand">Próx. ${fmtShort(next.date)} ${next.time}</span>`:`<span class="chip c-gray">Sin próxima cita</span>`}
+            ${rest!==null?`<span class="chip ${rest<=1?"c-warn":"c-info"}">${rest} de ${p.pkgTotal} sesiones</span>`:""}
+            ${debt>0?`<span class="chip c-warn">Adeuda ${money(debt)}</span>`:""}
+            ${p.redFlags?`<span class="chip c-dang">⚠</span>`:""}
+          </div>
+        </div>
+      </div>`;
+    }).join("") : `<div class="empty">Aún no hay pacientes.<br><button class="btn sm" data-act="newpat" style="margin-top:.6rem">Agregar paciente</button></div>`}
+  </div>`;
+  const q2 = document.getElementById("q");
+  q2.oninput = e => { ui.search = e.target.value; clearTimeout(q2._t); q2._t=setTimeout(viewPatients,180); };
+}
+
+/* ---------------- EJERCICIOS ---------------- */
+function viewExercises(){
+  const all = EX_LIB.concat(state.exercises);
+  const regions = [...new Set(all.map(e=>e.r))];
+  view.innerHTML = `
+  <div class="card no-print">
+    <h3>Biblioteca de ejercicios</h3>
+    <p class="small muted">Úsala para armar planes en el expediente de cada paciente. Puedes agregar los tuyos.</p>
+    <button class="btn sm" data-act="newex">＋ Agregar ejercicio</button>
+  </div>
+  ${regions.map(r=>`<div class="card"><h4>${esc(r)}</h4>
+    ${all.filter(e=>e.r===r).map(e=>`<div class="item" style="cursor:default">
+      <div class="bd"><div class="nm">${esc(e.n)}</div><div class="small muted">${esc(e.d||"")}</div></div>
+      ${e.id?`<button class="btn ghost sm" data-act="delex" data-id="${e.id}">🗑</button>`:""}
+    </div>`).join("")}</div>`).join("")}`;
+}
+
+/* ---------------- REPORTES ---------------- */
+function viewReports(){
+  const ym = ui.repMonth;
+  const inMonth = state.appts.filter(a=>a.date.startsWith(ym)&&a.status!=="bloqueo");
+  const done = inMonth.filter(a=>a.status==="atendida");
+  const cancel = inMonth.filter(a=>a.status==="cancelada");
+  const noshow = inMonth.filter(a=>a.status==="noasistio");
+  const cobrado = inMonth.filter(a=>a.paid).reduce((s,a)=>s+(Number(a.price)||0),0);
+  const porCobrar = inMonth.filter(a=>!a.paid&&a.status!=="cancelada").reduce((s,a)=>s+(Number(a.price)||0),0);
+  const horas = done.reduce((s,a)=>s+(Number(a.dur)||0),0)/60;
+
+  const byPat = {};
+  inMonth.forEach(a=>{ if(a.patientId) byPat[a.patientId]=(byPat[a.patientId]||0)+1; });
+  const top = Object.entries(byPat).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const byType = {};
+  inMonth.forEach(a=>{ const k=a.type||"Sin tipo"; byType[k]=(byType[k]||0)+1; });
+
+  const deudores = state.patients.map(p=>({p, d: state.appts.filter(a=>a.patientId===p.id&&!a.paid&&a.status!=="cancelada"&&a.status!=="bloqueo").reduce((s,a)=>s+(Number(a.price)||0),0)}))
+    .filter(x=>x.d>0).sort((a,b)=>b.d-a.d);
+
+  view.innerHTML = `
+  <div class="card no-print"><div class="row">
+    <label style="margin:0">Mes</label><input type="month" id="rm" value="${ym}" style="max-width:180px">
+    <button class="btn ghost sm" data-act="print">🖨️ Imprimir</button>
+    <button class="btn ghost sm" data-act="csv">⬇️ CSV de citas</button>
+  </div></div>
+  <div class="card">
+    <h3>Resumen de ${MON[Number(ym.slice(5,7))-1]} ${ym.slice(0,4)}</h3>
+    <div class="grid g3" style="margin-top:.6rem">
+      <div class="kpi"><b>${done.length}</b><span>sesiones atendidas</span></div>
+      <div class="kpi"><b>${horas.toFixed(1)} h</b><span>horas de terapia</span></div>
+      <div class="kpi"><b>${money(cobrado)}</b><span>cobrado</span></div>
+      <div class="kpi"><b>${money(porCobrar)}</b><span>por cobrar</span></div>
+      <div class="kpi"><b>${cancel.length}</b><span>canceladas</span></div>
+      <div class="kpi"><b>${noshow.length}</b><span>no asistió</span></div>
+    </div>
+  </div>
+  <div class="card"><h4>Pacientes con más sesiones</h4>
+    ${top.length?`<table><tbody>${top.map(([id,n])=>`<tr><td>${esc(patient(id)?patient(id).name:"—")}</td><td style="text-align:right">${n}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Sin datos.</div>`}
+  </div>
+  <div class="card"><h4>Sesiones por tipo</h4>
+    ${Object.keys(byType).length?`<table><tbody>${Object.entries(byType).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<tr><td>${esc(k)}</td><td style="text-align:right">${n}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Sin datos.</div>`}
+  </div>
+  <div class="card"><h4>Saldos pendientes (histórico)</h4>
+    ${deudores.length?`<table><tbody>${deudores.map(x=>`<tr><td>${esc(x.p.name)}</td><td style="text-align:right">${money(x.d)}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Todo cobrado. 🎉</div>`}
+  </div>`;
+  document.getElementById("rm").onchange = e => { ui.repMonth = e.target.value || ymTZ(); viewReports(); };
+}
+
+/* ---------------- AJUSTES ---------------- */
+function viewSettings(){
+  let zones = ["America/Mexico_City","America/Cancun","America/Tijuana","America/Monterrey","America/Bogota","America/Lima","America/Santiago","America/Buenos_Aires","America/New_York","America/Los_Angeles","America/Chicago","Europe/Madrid","Europe/Paris","Europe/London"];
+  try{ if(Intl.supportedValuesOf) zones = Intl.supportedValuesOf("timeZone"); }catch(e){}
+  if(!zones.includes(S().tz)) zones.unshift(S().tz);
+  const st = S();
+  view.innerHTML = `
+  <div class="card">
+    <h3>Zona horaria del consultorio 🔒</h3>
+    <p class="small muted">Todas las citas se guardan con esta hora. Aunque el celular cambie de país, la agenda no se mueve.</p>
+    <div class="field"><label>Zona horaria fija</label>
+      <select id="s_tz">${zones.map(z=>`<option value="${esc(z)}" ${z===st.tz?"selected":""}>${esc(z.replace(/_/g," "))}</option>`).join("")}</select></div>
+    <div class="field inline"><input type="checkbox" id="s_dev" ${st.showDeviceTime?"checked":""}><label for="s_dev" style="margin:0">Mostrar también la hora local del lugar donde estoy (útil al viajar)</label></div>
+    <div class="small muted">Dispositivo: <b>${esc(deviceTZ()||"desconocido")}</b> · Consultorio: <b>${esc(st.tz)}</b></div>
+  </div>
+  <div class="card"><h3>Datos de la práctica</h3>
+    <div class="grid g2">
+      <div class="field"><label>Nombre del consultorio</label><input id="s_name" value="${esc(st.clinicName)}"></div>
+      <div class="field"><label>Fisioterapeuta</label><input id="s_ther" value="${esc(st.therapist)}"></div>
+      <div class="field"><label>Inicio de jornada</label><input type="time" id="s_ds" value="${st.dayStart}"></div>
+      <div class="field"><label>Fin de jornada</label><input type="time" id="s_de" value="${st.dayEnd}"></div>
+      <div class="field"><label>Duración por defecto (min)</label><input type="number" id="s_dur" value="${st.defaultDur}" min="10" step="5"></div>
+      <div class="field"><label>Tarifa por defecto</label><input type="number" id="s_price" value="${st.defaultPrice}" min="0" step="50"></div>
+      <div class="field"><label>Moneda</label><input id="s_cur" value="${esc(st.currency)}"></div>
+      <div class="field"><label>Lada país para WhatsApp</label><input id="s_wa" value="${esc(st.whatsappPrefix)}"></div>
+    </div>
+    <div class="field"><label>Tipos de sesión (uno por línea)</label><textarea id="s_types">${esc(st.types.join("\n"))}</textarea></div>
+    <div class="field"><label>Lugares de atención (uno por línea)</label><textarea id="s_places">${esc(st.places.join("\n"))}</textarea></div>
+    <button class="btn" data-act="savesettings">Guardar ajustes</button>
+  </div>
+  <div class="card"><h3>Respaldo y portabilidad</h3>
+    <p class="small muted">La información vive en este navegador (funciona sin internet). Exporta seguido: es tu respaldo.
+      ${st.lastBackup?`Último respaldo: <b>${esc(st.lastBackup)}</b>.`:`<b>Aún no has respaldado.</b>`}</p>
+    <div class="row">
+      <button class="btn" data-act="export">⬇️ Respaldo (.json)</button>
+      <button class="btn ghost" data-act="import">⬆️ Restaurar respaldo</button>
+      <button class="btn ghost" data-act="ics">📆 Exportar .ics (Google/Outlook/Apple)</button>
+      <button class="btn ghost" data-act="csv">⬇️ CSV de citas</button>
+    </div>
+    <input type="file" id="fileIn" accept="application/json" style="display:none">
+    <hr style="border:0;border-top:1px solid var(--line);margin:.9rem 0">
+    <button class="btn danger sm" data-act="wipe">Borrar todos los datos</button>
+  </div>
+  <div class="card"><h3>Cómo instalarla en el celular</h3>
+    <ol class="small" style="margin:.4rem 0 0 1rem;padding:0">
+      <li>Abre la dirección donde publicaste el archivo.</li>
+      <li><b>iPhone:</b> Compartir → “Agregar a pantalla de inicio”. <b>Android:</b> menú ⋮ → “Instalar app / Agregar a pantalla principal”.</li>
+      <li>Se abrirá como una app y funcionará sin conexión.</li>
+    </ol>
+    <p class="small muted" style="margin-top:.5rem">Importante: los datos son por dispositivo y navegador. Si usa celular y computadora, mantén una sola “fuente oficial” y pasa el respaldo .json entre ambos.</p>
+  </div>`;
+}
+
+/* =========================================================================
+   MODALES
+   ========================================================================= */
+const overlay = document.getElementById("overlay");
+document.getElementById("sheetClose").onclick = closeSheet;
+overlay.addEventListener("click", e => { if(e.target===overlay) closeSheet(); });
+function openSheet(title, html){
+  document.getElementById("sheetTitle").textContent = title;
+  document.getElementById("sheetBody").innerHTML = html;
+  overlay.classList.add("show");
+}
+function closeSheet(){ overlay.classList.remove("show"); }
+const val = id => { const e=document.getElementById(id); return e?e.value:""; };
+const chk = id => { const e=document.getElementById(id); return e?e.checked:false; };
+
+/* ----- Cita ----- */
+function apptForm(a){
+  const isNew = !a.id;
+  const st = S();
+  const pats = state.patients.slice().sort((x,y)=>x.name.localeCompare(y.name,"es"));
+  const dev = deviceEquivalent(a.date, a.time);
+  openSheet(isNew?"Nueva cita":"Editar cita", `
+    <div class="grid g2">
+      <div class="field"><label>Fecha (hora del consultorio)</label><input type="date" id="a_date" value="${a.date}"></div>
+      <div class="field"><label>Hora de inicio</label><input type="time" id="a_time" value="${a.time}" step="300"></div>
+    </div>
+    <div class="tiny muted" id="devHint" style="margin:-.3rem 0 .6rem">${dev?`≡ Equivale a las <b>${esc(dev)}</b> donde estás ahora.`:"🔒 Hora anclada a "+esc(st.tz.replace(/_/g," "))}</div>
+    <div class="field"><label>Paciente</label>
+      <select id="a_pat"><option value="">— Sin paciente / bloqueo —</option>
+      ${pats.map(p=>`<option value="${p.id}" ${p.id===a.patientId?"selected":""}>${esc(p.name)}</option>`).join("")}</select>
+      <button class="btn ghost sm" data-act="newpat" style="margin-top:.35rem">＋ Nuevo paciente</button>
+    </div>
+    <div class="grid g2">
+      <div class="field"><label>Duración (min)</label><input type="number" id="a_dur" value="${a.dur}" min="5" step="5"></div>
+      <div class="field"><label>Tipo de sesión</label><select id="a_type">${st.types.map(t=>`<option ${t===a.type?"selected":""}>${esc(t)}</option>`).join("")}</select></div>
+      <div class="field"><label>Lugar</label><select id="a_place">${st.places.map(t=>`<option ${t===a.place?"selected":""}>${esc(t)}</option>`).join("")}</select></div>
+      <div class="field"><label>Estado</label><select id="a_status">${STATUSES.map(s=>`<option value="${s.id}" ${s.id===a.status?"selected":""}>${s.label}</option>`).join("")}</select></div>
+      <div class="field"><label>Costo</label><input type="number" id="a_price" value="${a.price}" min="0" step="50"></div>
+      <div class="field" style="display:flex;align-items:flex-end"><label class="inline" style="margin:0"><input type="checkbox" id="a_paid" ${a.paid?"checked":""}> Pagada</label></div>
+    </div>
+    <div class="field"><label>Nota / motivo</label><textarea id="a_note" placeholder="Ej. dolor lumbar irradiado, control post-op...">${esc(a.note||"")}</textarea></div>
+    ${isNew?`<div class="card" style="background:#fafcfc"><label class="inline"><input type="checkbox" id="a_rep"> Repetir semanalmente</label>
+      <div class="row" style="margin-top:.4rem"><label style="margin:0">Número de semanas</label><input type="number" id="a_repn" value="4" min="2" max="52" style="max-width:90px"></div></div>`:""}
+    <div class="row" style="margin-top:.6rem">
+      <button class="btn" data-act="saveappt" data-id="${a.id||""}">Guardar</button>
+      ${!isNew?`<button class="btn ghost" data-act="wa" data-id="${a.id}">💬 Recordatorio</button>`:""}
+      ${!isNew&&a.patientId?`<button class="btn ghost" data-act="note" data-id="${a.id}">📝 Nota de sesión</button>`:""}
+      ${!isNew?`<button class="btn danger" data-act="delappt" data-id="${a.id}">Eliminar</button>`:""}
+    </div>`);
+  const upd = () => {
+    const d = val("a_date"), t = val("a_time");
+    const de = deviceEquivalent(d,t);
+    document.getElementById("devHint").innerHTML = de?`≡ Equivale a las <b>${esc(de)}</b> donde estás ahora.`:"🔒 Hora anclada a "+esc(S().tz.replace(/_/g," "));
+  };
+  document.getElementById("a_date").onchange = upd;
+  document.getElementById("a_time").onchange = upd;
+  document.getElementById("a_pat").onchange = e => {
+    const p = patient(e.target.value);
+    if(p && p.rate) document.getElementById("a_price").value = p.rate;
+  };
+}
+function newAppt(ds, time){
+  apptForm({date: ds||ui.cursor, time: time||suggestTime(ds||ui.cursor), dur:S().defaultDur, type:S().types[0], place:S().places[0], status:"agendada", price:S().defaultPrice, paid:false, patientId:"", note:""});
+}
+function suggestTime(ds){
+  const list = apptsOn(ds).filter(a=>a.status!=="cancelada");
+  if(!list.length) return S().dayStart;
+  const last = list.reduce((m,a)=>Math.max(m,toMin(a.time)+(Number(a.dur)||0)),0);
+  return toTime(Math.max(last, toMin(S().dayStart)));
+}
+function saveAppt(id){
+  const d = val("a_date"), t = val("a_time");
+  if(!d || !t) return toast("Falta fecha u hora");
+  const o = {
+    date:d, time:t, dur:Number(val("a_dur"))||S().defaultDur, patientId:val("a_pat"),
+    type:val("a_type"), place:val("a_place"), status:val("a_status"),
+    price:Number(val("a_price"))||0, paid:chk("a_paid"), note:val("a_note")
+  };
+  if(!o.patientId && o.status!=="bloqueo" ) o.status = o.status==="agendada" ? "bloqueo" : o.status;
+
+  const clash = state.appts.find(a=>a.id!==id && a.date===o.date && a.status!=="cancelada" &&
+    toMin(a.time) < toMin(o.time)+o.dur && toMin(o.time) < toMin(a.time)+(Number(a.dur)||0));
+  if(clash && !confirm("Se empalma con la cita de las "+clash.time+". ¿Guardar de todos modos?")) return;
+
+  if(id){
+    const a = state.appts.find(x=>x.id===id);
+    const wasDone = a.status==="atendida";
+    Object.assign(a,o);
+    handlePackage(a, wasDone);
+  }else{
+    const rep = chk("a_rep"), n = rep ? Math.min(52,Math.max(2,Number(val("a_repn"))||4)) : 1;
+    const sid = rep ? uid("s") : null;
+    for(let i=0;i<n;i++){
+      const a = Object.assign({id:uid("a"), seriesId:sid, consumed:false}, o, {date: addDays(o.date, i*7)});
+      state.appts.push(a); handlePackage(a,false);
+    }
+  }
+  save(); closeSheet(); render(); toast("Cita guardada");
+}
+function handlePackage(a, wasDone){
+  const p = patient(a.patientId); if(!p || !p.pkgTotal) return;
+  if(a.status==="atendida" && !a.consumed){ p.pkgUsed = Number(p.pkgUsed||0)+1; a.consumed = true; }
+  else if(a.status!=="atendida" && a.consumed){ p.pkgUsed = Math.max(0, Number(p.pkgUsed||0)-1); a.consumed = false; }
+}
+function delAppt(id){
+  const a = state.appts.find(x=>x.id===id); if(!a) return;
+  if(a.seriesId && confirm("Esta cita es parte de una serie.\n\nAceptar = borrar TODA la serie\nCancelar = borrar solo esta")){
+    state.appts = state.appts.filter(x=>x.seriesId!==a.seriesId);
+  }else{
+    if(!a.seriesId && !confirm("¿Eliminar esta cita?")) return;
+    state.appts = state.appts.filter(x=>x.id!==id);
+  }
+  save(); closeSheet(); render(); toast("Cita eliminada");
+}
+
+/* ----- Paciente ----- */
+function patForm(p){
+  const isNew = !p.id;
+  openSheet(isNew?"Nuevo paciente":p.name, `
+    <div class="tabsmini">
+      <button class="on" data-mtab="datos">Datos</button>
+      <button data-mtab="clinico">Clínico</button>
+      ${!isNew?`<button data-mtab="hist">Historial</button><button data-mtab="plan">Plan de ejercicios</button>`:""}
+    </div>
+    <div id="mt-datos">
+      <div class="field"><label>Nombre completo *</label><input id="p_name" value="${esc(p.name||"")}"></div>
+      <div class="grid g2">
+        <div class="field"><label>Teléfono / WhatsApp</label><input id="p_phone" inputmode="tel" value="${esc(p.phone||"")}"></div>
+        <div class="field"><label>Correo</label><input id="p_mail" type="email" value="${esc(p.email||"")}"></div>
+        <div class="field"><label>Fecha de nacimiento</label><input type="date" id="p_birth" value="${esc(p.birth||"")}"></div>
+        <div class="field"><label>Tarifa habitual</label><input type="number" id="p_rate" value="${p.rate||S().defaultPrice}" min="0" step="50"></div>
+        <div class="field"><label>Paquete: sesiones contratadas</label><input type="number" id="p_pkg" value="${p.pkgTotal||0}" min="0"></div>
+        <div class="field"><label>Sesiones usadas</label><input type="number" id="p_pkgu" value="${p.pkgUsed||0}" min="0"></div>
+      </div>
+      <div class="field"><label>Contacto de emergencia</label><input id="p_emg" value="${esc(p.emergency||"")}"></div>
+    </div>
+    <div id="mt-clinico" style="display:none">
+      <div class="field"><label>Diagnóstico / motivo de consulta</label><input id="p_dx" value="${esc(p.dx||"")}"></div>
+      <div class="field"><label>Médico que refiere</label><input id="p_ref" value="${esc(p.referredBy||"")}"></div>
+      <div class="field"><label>Antecedentes, cirugías, medicamentos</label><textarea id="p_hist">${esc(p.history||"")}</textarea></div>
+      <div class="field"><label>⚠️ Banderas rojas / contraindicaciones</label><textarea id="p_flags" placeholder="Ej. marcapasos (no electroterapia), osteoporosis severa, anticoagulantes, embarazo...">${esc(p.redFlags||"")}</textarea></div>
+      <div class="field"><label>Objetivos del tratamiento</label><textarea id="p_goals">${esc(p.goals||"")}</textarea></div>
+    </div>
+    ${!isNew?`<div id="mt-hist" style="display:none">${histHtml(p)}</div>
+      <div id="mt-plan" style="display:none">${planHtml(p)}</div>`:""}
+    <div class="row" style="margin-top:.8rem">
+      <button class="btn" data-act="savepat" data-id="${p.id||""}">Guardar</button>
+      ${!isNew?`<button class="btn ghost" data-act="newfor" data-id="${p.id}">📅 Agendar</button>
+        <button class="btn ghost" data-act="wapat" data-id="${p.id}">💬 WhatsApp</button>
+        <button class="btn ghost" data-act="printpat" data-id="${p.id}">🖨️ Expediente</button>
+        <button class="btn danger" data-act="delpat" data-id="${p.id}">Eliminar</button>`:""}
+    </div>`);
+  document.querySelectorAll("[data-mtab]").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("[data-mtab]").forEach(x=>x.classList.toggle("on",x===b));
+    ["datos","clinico","hist","plan"].forEach(k=>{ const el=document.getElementById("mt-"+k); if(el) el.style.display = (k===b.dataset.mtab)?"block":"none"; });
+  });
+}
+function histHtml(p){
+  const ap = state.appts.filter(a=>a.patientId===p.id).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  const ns = state.notes.filter(n=>n.patientId===p.id).sort((a,b)=>b.date.localeCompare(a.date));
+  const rest = p.pkgTotal ? Number(p.pkgTotal)-Number(p.pkgUsed||0) : null;
+  const debt = ap.filter(a=>!a.paid&&a.status!=="cancelada"&&a.status!=="bloqueo").reduce((s,a)=>s+(Number(a.price)||0),0);
+  return `
+  <div class="row" style="margin-bottom:.6rem">
+    <span class="chip c-info">${ap.filter(a=>a.status==="atendida").length} sesiones atendidas</span>
+    ${rest!==null?`<span class="chip ${rest<=1?"c-warn":"c-brand"}">${rest} restantes del paquete</span>`:""}
+    ${debt>0?`<span class="chip c-warn">Adeudo ${money(debt)}</span>`:""}
+    ${age(p.birth)?`<span class="chip c-gray">${age(p.birth)}</span>`:""}
+  </div>
+  <h4 class="small">Notas de sesión (SOAP)</h4>
+  ${ns.length? ns.map(n=>`<div class="item" style="cursor:pointer;display:block" data-act="opennote" data-id="${n.id}">
+      <div class="spread"><b class="small">${esc(fmtShort(n.date))}</b>${n.eva!==""&&n.eva!=null?`<span class="chip ${Number(n.eva)>=7?"c-dang":Number(n.eva)>=4?"c-warn":"c-ok"}">EVA ${n.eva}/10</span>`:""}</div>
+      <div class="small muted">${esc((n.s||n.o||n.a||n.p||"").slice(0,110))}</div></div>`).join("")
+    : `<div class="empty small">Sin notas todavía.</div>`}
+  <h4 class="small" style="margin-top:.7rem">Citas</h4>
+  <table><tbody>${ap.slice(0,40).map(a=>`<tr><td>${esc(fmtShort(a.date))} ${a.time}</td><td>${esc(a.type||"")}</td>
+    <td><span class="chip ${statusOf(a.status).cls}">${statusOf(a.status).label}</span></td>
+    <td style="text-align:right">${a.price?money(a.price):""} ${a.paid?"✅":""}</td></tr>`).join("")}</tbody></table>`;
+}
+function planHtml(p){
+  const all = EX_LIB.concat(state.exercises);
+  const regions = [...new Set(all.map(e=>e.r))];
+  return `
+  <div class="field"><label>Plan actual (edítalo libremente)</label><textarea id="p_plan" style="min-height:150px">${esc(p.plan||"")}</textarea></div>
+  <div class="field"><label>Agregar de la biblioteca</label>
+    <select id="ex_pick"><option value="">— Elegir ejercicio —</option>
+    ${regions.map(r=>`<optgroup label="${esc(r)}">${all.filter(e=>e.r===r).map((e,i)=>`<option value="${esc(e.n)}|${esc(e.d||"")}">${esc(e.n)}</option>`).join("")}</optgroup>`).join("")}</select>
+    <div class="row" style="margin-top:.4rem">
+      <input id="ex_series" placeholder="Series" value="3" style="max-width:90px">
+      <input id="ex_reps" placeholder="Reps/tiempo" value="10" style="max-width:120px">
+      <input id="ex_freq" placeholder="Frecuencia" value="1 vez al día" style="max-width:150px">
+      <button class="btn sm" data-act="addex2plan">＋ Añadir</button>
+    </div>
+  </div>
+  <div class="row"><button class="btn ghost sm" data-act="waplan" data-id="${p.id}">💬 Enviar plan por WhatsApp</button>
+  <button class="btn ghost sm" data-act="printplan" data-id="${p.id}">🖨️ Imprimir plan</button></div>
+  <p class="tiny muted">El plan se guarda al presionar “Guardar”.</p>`;
+}
+function savePat(id){
+  const name = val("p_name").trim();
+  if(!name) return toast("El nombre es obligatorio");
+  const o = {
+    name, phone:val("p_phone"), email:val("p_mail"), birth:val("p_birth"),
+    rate:Number(val("p_rate"))||0, pkgTotal:Number(val("p_pkg"))||0, pkgUsed:Number(val("p_pkgu"))||0,
+    emergency:val("p_emg"), dx:val("p_dx"), referredBy:val("p_ref"), history:val("p_hist"),
+    redFlags:val("p_flags"), goals:val("p_goals")
+  };
+  const planEl = document.getElementById("p_plan"); if(planEl) o.plan = planEl.value;
+  if(id) Object.assign(patient(id), o);
+  else state.patients.push(Object.assign({id:uid("p"), createdAt:todayTZ(), plan:""}, o));
+  save(); closeSheet(); render(); toast("Paciente guardado");
+}
+
+/* ----- Nota de sesión ----- */
+function noteForm(apptId, patientId, existing){
+  const a = apptId ? state.appts.find(x=>x.id===apptId) : null;
+  const pid = patientId || (a?a.patientId:"");
+  const n = existing || {date: a?a.date:todayTZ(), eva:"", s:"",o:"",a:"",p:""};
+  const p = patient(pid);
+  openSheet("Nota de sesión — "+(p?p.name:""), `
+    ${p&&p.redFlags?`<div class="banner show" style="margin-bottom:.7rem">⚠️ <div><b>Precauciones</b>${esc(p.redFlags)}</div></div>`:""}
+    <div class="grid g2">
+      <div class="field"><label>Fecha</label><input type="date" id="n_date" value="${n.date}"></div>
+      <div class="field"><label>Dolor EVA (0–10)</label><input type="number" id="n_eva" min="0" max="10" value="${n.eva}"></div>
+    </div>
+    <div class="field"><label>S — Subjetivo (lo que refiere)</label><textarea id="n_s">${esc(n.s||"")}</textarea></div>
+    <div class="field"><label>O — Objetivo (hallazgos, ROM, fuerza, pruebas)</label><textarea id="n_o">${esc(n.o||"")}</textarea></div>
+    <div class="field"><label>A — Análisis / evolución</label><textarea id="n_a">${esc(n.a||"")}</textarea></div>
+    <div class="field"><label>P — Plan (técnicas aplicadas y siguiente sesión)</label><textarea id="n_p">${esc(n.p||"")}</textarea></div>
+    <div class="row"><button class="btn" data-act="savenote" data-id="${n.id||""}" data-pid="${pid}" data-aid="${apptId||""}">Guardar nota</button>
+    ${n.id?`<button class="btn danger" data-act="delnote" data-id="${n.id}">Eliminar</button>`:""}</div>`);
+}
+function saveNote(id,pid,aid){
+  const o = {patientId:pid, apptId:aid||null, date:val("n_date")||todayTZ(), eva:val("n_eva"), s:val("n_s"), o:val("n_o"), a:val("n_a"), p:val("n_p")};
+  if(id) Object.assign(state.notes.find(x=>x.id===id), o);
+  else state.notes.push(Object.assign({id:uid("n")}, o));
+  const ap = aid ? state.appts.find(x=>x.id===aid) : null;
+  if(ap && ap.status!=="atendida"){ const w=ap.status==="atendida"; ap.status="atendida"; handlePackage(ap,w); }
+  save(); closeSheet(); render(); toast("Nota guardada");
+}
+
+/* =========================================================================
+   ACCIONES / EXPORTACIONES
+   ========================================================================= */
+function copyDay(){
+  const list = apptsOn(ui.cursor).filter(a=>a.status!=="cancelada");
+  let txt = (S().clinicName||"Agenda")+" — "+fmtLong(ui.cursor)+" (hora "+S().tz.split("/").pop().replace(/_/g," ")+")\n\n";
+  txt += list.length ? list.map(a=>{ const p=patient(a.patientId);
+    return `${a.time}–${endTime(a.time,a.dur)}  ${a.status==="bloqueo"?(a.note||"Bloqueado"):(p?p.name:"—")}${a.type?" · "+a.type:""}`;}).join("\n")
+    : "Sin citas.";
+  navigator.clipboard.writeText(txt).then(()=>toast("Agenda copiada"),()=>alert(txt));
+}
+function waAppt(id){
+  const a = state.appts.find(x=>x.id===id), p = patient(a.patientId);
+  if(!p) return toast("La cita no tiene paciente");
+  const txt = `Hola ${p.name.split(" ")[0]}, te recuerdo tu sesión de fisioterapia el ${fmtLong(a.date)} a las ${a.time} h (${a.place||"consultorio"}). ¿Confirmas tu asistencia?`;
+  const l = waLink(p.phone, txt);
+  if(!l) return toast("El paciente no tiene teléfono");
+  window.open(l,"_blank");
+}
+function waPlan(id){
+  const p = patient(id);
+  const plan = (document.getElementById("p_plan")||{}).value || p.plan || "";
+  if(!plan.trim()) return toast("El plan está vacío");
+  const l = waLink(p.phone, `Hola ${p.name.split(" ")[0]}, este es tu plan de ejercicios en casa:\n\n${plan}\n\nCualquier duda o si algún ejercicio te causa dolor, avísame.`);
+  if(!l) return toast("El paciente no tiene teléfono");
+  window.open(l,"_blank");
+}
+function download(name, content, type){
+  const b = new Blob([content],{type:type||"text/plain;charset=utf-8"});
+  const u = URL.createObjectURL(b), a = document.createElement("a");
+  a.href=u; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1500);
+}
+function exportJSON(){
+  S().lastBackup = todayTZ()+" "+nowInTZ(S().tz).time; save();
+  download(`respaldo-physio-science-agenda-${todayTZ()}.json`, JSON.stringify(state,null,2), "application/json");
+  toast("Respaldo descargado");
+}
+function exportCSV(){
+  const rows = [["Fecha","Hora","Fin","Paciente","Telefono","Tipo","Lugar","Estado","Costo","Pagado","Nota"]];
+  state.appts.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(a=>{
+    const p = patient(a.patientId);
+    rows.push([a.date,a.time,endTime(a.time,a.dur),p?p.name:"",p?p.phone||"":"",a.type||"",a.place||"",statusOf(a.status).label,a.price||0,a.paid?"Sí":"No",(a.note||"").replace(/\n/g," ")]);
+  });
+  const csv = "\uFEFF"+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  download(`citas-${todayTZ()}.csv`, csv, "text/csv;charset=utf-8");
+}
+function exportICS(){
+  const fmt = d => d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+"T"+pad(d.getUTCHours())+pad(d.getUTCMinutes())+"00Z";
+  let out = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Physio Science Agenda//ES","CALSCALE:GREGORIAN","X-WR-CALNAME:"+(S().clinicName||"Physio Science Agenda"),"X-WR-TIMEZONE:"+S().tz];
+  state.appts.filter(a=>a.status!=="cancelada").forEach(a=>{
+    const p = patient(a.patientId);
+    const s = wallToInstant(a.date,a.time,S().tz), e = new Date(s.getTime()+(Number(a.dur)||60)*60000);
+    const title = a.status==="bloqueo" ? (a.note||"No disponible") : ((p?p.name:"Cita")+(a.type?" · "+a.type:""));
+    out.push("BEGIN:VEVENT","UID:"+a.id+"@physioscienceagenda","DTSTAMP:"+fmt(new Date()),"DTSTART:"+fmt(s),"DTEND:"+fmt(e),
+      "SUMMARY:"+title.replace(/([,;\\])/g,"\\$1"),
+      "LOCATION:"+String(a.place||"").replace(/([,;\\])/g,"\\$1"),
+      "DESCRIPTION:"+String(a.note||"").replace(/\n/g,"\\n").replace(/([,;\\])/g,"\\$1"),
+      "END:VEVENT");
+  });
+  out.push("END:VCALENDAR");
+  download(`agenda-${todayTZ()}.ics`, out.join("\r\n"), "text/calendar;charset=utf-8");
+  toast("Archivo .ics listo");
+}
+function importJSON(){
+  const f = document.getElementById("fileIn"); f.value=""; f.click();
+  f.onchange = () => {
+    const file = f.files[0]; if(!file) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try{
+        const d = JSON.parse(r.result);
+        if(!d.settings || !Array.isArray(d.patients)) throw new Error("formato");
+        if(!confirm("Esto reemplazará los datos actuales de este dispositivo. ¿Continuar?")) return;
+        state = d; state.settings = Object.assign(structuredClone(DEFAULTS.settings), d.settings);
+        save(); render(); toast("Respaldo restaurado");
+      }catch(e){ alert("El archivo no es un respaldo válido."); }
+    };
+    r.readAsText(file);
+  };
+}
+function printPatient(id){
+  const p = patient(id);
+  const ns = state.notes.filter(n=>n.patientId===id).sort((a,b)=>b.date.localeCompare(a.date));
+  const w = window.open("","_blank");
+  w.document.write(`<html><head><meta charset="utf-8"><title>Expediente ${esc(p.name)}</title>
+  <style>body{font-family:system-ui,Arial;margin:28px;color:#12232a;font-size:13px}h1{font-size:19px;margin:0 0 2px}h2{font-size:14px;border-bottom:1px solid #ccc;padding-bottom:3px;margin:16px 0 6px}
+  .m{color:#666;font-size:11px}.n{border:1px solid #ddd;border-radius:8px;padding:8px;margin-bottom:8px}table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px solid #eee;padding:4px;text-align:left}</style></head><body>
+  <h1>${esc(p.name)}</h1><div class="m">${esc(S().clinicName||"")}${S().therapist?" · "+esc(S().therapist):""} · Expediente generado el ${fmtLong(todayTZ())}</div>
+  <h2>Datos</h2><table><tr><td>Teléfono</td><td>${esc(p.phone||"—")}</td><td>Correo</td><td>${esc(p.email||"—")}</td></tr>
+  <tr><td>Nacimiento</td><td>${esc(p.birth||"—")} ${esc(age(p.birth))}</td><td>Emergencia</td><td>${esc(p.emergency||"—")}</td></tr>
+  <tr><td>Refiere</td><td>${esc(p.referredBy||"—")}</td><td>Paquete</td><td>${p.pkgTotal?`${p.pkgUsed||0}/${p.pkgTotal}`:"—"}</td></tr></table>
+  <h2>Diagnóstico y antecedentes</h2><p><b>Dx:</b> ${esc(p.dx||"—")}</p><p><b>Antecedentes:</b> ${esc(p.history||"—")}</p>
+  <p><b>Precauciones:</b> ${esc(p.redFlags||"—")}</p><p><b>Objetivos:</b> ${esc(p.goals||"—")}</p>
+  ${p.plan?`<h2>Plan de ejercicios</h2><pre style="white-space:pre-wrap;font-family:inherit">${esc(p.plan)}</pre>`:""}
+  <h2>Notas de sesión (${ns.length})</h2>
+  ${ns.map(n=>`<div class="n"><b>${esc(fmtLong(n.date))}</b> ${n.eva!==""?`· EVA ${esc(n.eva)}/10`:""}
+    <div><b>S:</b> ${esc(n.s||"—")}</div><div><b>O:</b> ${esc(n.o||"—")}</div><div><b>A:</b> ${esc(n.a||"—")}</div><div><b>P:</b> ${esc(n.p||"—")}</div></div>`).join("") || "<p>Sin notas.</p>"}
+  </body></html>`);
+  w.document.close(); w.focus(); setTimeout(()=>w.print(),400);
+}
+function printPlan(id){
+  const p = patient(id);
+  const plan = (document.getElementById("p_plan")||{}).value || p.plan || "";
+  const w = window.open("","_blank");
+  w.document.write(`<html><head><meta charset="utf-8"><title>Plan de ejercicios</title>
+  <style>body{font-family:system-ui,Arial;margin:30px;font-size:14px;line-height:1.6}h1{font-size:20px;margin-bottom:2px}.m{color:#666;font-size:12px;margin-bottom:16px}pre{white-space:pre-wrap;font-family:inherit}</style></head><body>
+  <h1>Plan de ejercicios en casa</h1><div class="m">${esc(p.name)} · ${esc(S().clinicName||"")}${S().therapist?" · "+esc(S().therapist):""} · ${fmtLong(todayTZ())}</div>
+  <pre>${esc(plan)}</pre><p style="margin-top:24px;font-size:12px;color:#666">Si algún ejercicio provoca dolor agudo, suspéndelo y avísame.</p>
+  </body></html>`);
+  w.document.close(); w.focus(); setTimeout(()=>w.print(),400);
+}
+
+/* =========================================================================
+   EVENTOS
+   ========================================================================= */
+document.getElementById("tabs").onclick = e => {
+  const b = e.target.closest("button[data-tab]"); if(!b) return;
+  ui.tab = b.dataset.tab; render();
+};
+document.getElementById("fab").onclick = () => { ui.tab==="pacientes" ? patForm({}) : newAppt(); };
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]"); if(!el) return;
+  const act = el.dataset.act, id = el.dataset.id;
+  switch(act){
+    case "nav": { const n = Number(el.dataset.n);
+      ui.cursor = ui.mode==="dia" ? addDays(ui.cursor,n) : ui.mode==="semana" ? addDays(ui.cursor,7*n)
+        : (()=>{ const p=parts(ui.cursor); const d=new Date(Date.UTC(p.y,p.m-1+n,1)); return fromUTC(d.getTime()); })();
+      render(); break; }
+    case "today": ui.cursor = todayTZ(); render(); break;
+    case "mode": ui.mode = el.dataset.m; render(); break;
+    case "goday": ui.cursor = el.dataset.d; ui.mode="dia"; render(); break;
+    case "new": newAppt(); break;
+    case "newon": newAppt(el.dataset.d); break;
+    case "newfor": { const p = patient(id); closeSheet(); newAppt(); setTimeout(()=>{ const s=document.getElementById("a_pat"); if(s){s.value=p.id; if(p.rate) document.getElementById("a_price").value=p.rate;} },50); break; }
+    case "appt": { const a = state.appts.find(x=>x.id===id); if(a) apptForm(a); break; }
+    case "saveappt": saveAppt(id); break;
+    case "delappt": delAppt(id); break;
+    case "block": { newAppt(); setTimeout(()=>{ const s=document.getElementById("a_status"); if(s) s.value="bloqueo"; const n=document.getElementById("a_note"); if(n) n.placeholder="Ej. comida, curso, consulta médica"; },50); break; }
+    case "wa": waAppt(id); break;
+    case "wapat": { const p=patient(id); const l=waLink(p.phone,`Hola ${p.name.split(" ")[0]}, `); l?window.open(l,"_blank"):toast("Sin teléfono"); break; }
+    case "waplan": waPlan(id); break;
+    case "note": { const a = state.appts.find(x=>x.id===id); const ex = state.notes.find(n=>n.apptId===id); noteForm(id, a.patientId, ex); break; }
+    case "opennote": { const n = state.notes.find(x=>x.id===id); noteForm(n.apptId, n.patientId, n); break; }
+    case "savenote": saveNote(id, el.dataset.pid, el.dataset.aid); break;
+    case "delnote": if(confirm("¿Eliminar la nota?")){ state.notes = state.notes.filter(x=>x.id!==id); save(); closeSheet(); render(); } break;
+    case "pat": patForm(patient(id)); break;
+    case "newpat": patForm({}); break;
+    case "savepat": savePat(id); break;
+    case "delpat": if(confirm("¿Eliminar al paciente y todas sus citas y notas?")){
+        state.patients = state.patients.filter(p=>p.id!==id);
+        state.appts = state.appts.filter(a=>a.patientId!==id);
+        state.notes = state.notes.filter(n=>n.patientId!==id);
+        save(); closeSheet(); render(); toast("Paciente eliminado"); } break;
+    case "printpat": printPatient(id); break;
+    case "printplan": printPlan(id); break;
+    case "addex2plan": { const v = val("ex_pick"); if(!v) return toast("Elige un ejercicio");
+      const [n,d] = v.split("|"); const ta = document.getElementById("p_plan");
+      ta.value = (ta.value?ta.value+"\n":"") + `• ${n} — ${val("ex_series")} series x ${val("ex_reps")} · ${val("ex_freq")}${d?"\n   ("+d+")":""}`;
+      ta.scrollTop = ta.scrollHeight; break; }
+    case "newex": openSheet("Nuevo ejercicio", `
+      <div class="field"><label>Región</label><input id="e_r" placeholder="Ej. Hombro"></div>
+      <div class="field"><label>Nombre</label><input id="e_n"></div>
+      <div class="field"><label>Indicaciones</label><textarea id="e_d"></textarea></div>
+      <button class="btn" data-act="saveex">Guardar</button>`); break;
+    case "saveex": { const n=val("e_n").trim(); if(!n) return toast("Falta el nombre");
+      state.exercises.push({id:uid("e"), r:val("e_r").trim()||"Otros", n, d:val("e_d")});
+      save(); closeSheet(); render(); break; }
+    case "delex": if(confirm("¿Eliminar ejercicio?")){ state.exercises = state.exercises.filter(x=>x.id!==id); save(); render(); } break;
+    case "print": window.print(); break;
+    case "copyday": copyDay(); break;
+    case "export": exportJSON(); break;
+    case "import": importJSON(); break;
+    case "ics": exportICS(); break;
+    case "csv": exportCSV(); break;
+    case "wipe": if(confirm("Se borrará TODO (pacientes, citas y notas) de este dispositivo. ¿Seguro?") && confirm("Última confirmación: ¿borrar todo?")){
+        localStorage.removeItem(KEY); state = structuredClone(DEFAULTS); render(); toast("Datos borrados"); } break;
+    case "savesettings": {
+      const s = S();
+      s.tz = val("s_tz"); s.showDeviceTime = chk("s_dev");
+      s.clinicName = val("s_name"); s.therapist = val("s_ther");
+      s.dayStart = val("s_ds"); s.dayEnd = val("s_de");
+      s.defaultDur = Number(val("s_dur"))||60; s.defaultPrice = Number(val("s_price"))||0;
+      s.currency = (val("s_cur")||"MXN").toUpperCase(); s.whatsappPrefix = val("s_wa").replace(/\D/g,"")||"52";
+      s.types = val("s_types").split("\n").map(x=>x.trim()).filter(Boolean);
+      s.places = val("s_places").split("\n").map(x=>x.trim()).filter(Boolean);
+      save(); ui.cursor = todayTZ(); render(); toast("Ajustes guardados"); break; }
+  }
+});
+document.addEventListener("keydown", e => {
+  if(e.key==="Escape") closeSheet();
+  if(overlay.classList.contains("show")) return;
+  if(e.target.matches("input,textarea,select")) return;
+  if(e.key==="ArrowLeft") { ui.cursor = ui.mode==="semana"?addDays(ui.cursor,-7):addDays(ui.cursor,-1); render(); }
+  if(e.key==="ArrowRight"){ ui.cursor = ui.mode==="semana"?addDays(ui.cursor,7):addDays(ui.cursor,1); render(); }
+  if(e.key==="n"||e.key==="N"){ newAppt(); }
+});
+
+/* Primer arranque */
+if(!state.patients.length && !state.appts.length && !localStorage.getItem(KEY+"_seen")){
+  localStorage.setItem(KEY+"_seen","1");
+  setTimeout(()=>openSheet("Bienvenida 👋", `
+    <p>Esta agenda guarda cada cita con la <b>hora de tu consultorio</b>, no con la del celular. Si viajas a otro país, <b>nada se recorre</b>.</p>
+    <ol class="small" style="margin:.4rem 0 .8rem 1.1rem;padding:0">
+      <li>Ve a <b>⚙️ Ajustes</b> y confirma la zona horaria y tus horarios.</li>
+      <li>Registra pacientes en <b>🧍 Pacientes</b>.</li>
+      <li>Agenda con el botón <b>＋ Cita</b>.</li>
+      <li>Exporta un respaldo <b>.json</b> cada semana.</li>
+    </ol>
+    <button class="btn" onclick="document.getElementById('overlay').classList.remove('show')">Empezar</button>`),600);
+}
+render();
+</script>
+</body>
+</html>
